@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14251e">
+<meta name="description" content="เว็บไซต์แนะนำโรงเรียนดารุลบาฮาร์อิสลามวิทยา">
+<title>Darulbahar | โรงเรียนดารุลบาฮาร์อิสลามวิทยา</title>
+<!-- Supabase JS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap');
+:root{
+  --bg:#f4f4ed;
+  --ink:#18251f;
+  --green:#b7e4c7;
+  --deep:#14251e;
+  --lime:#d9f36a;
+  --muted:#69756d;
+  --line:#dce2d8;
+  --white:#fff;
+  --radius:24px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:125px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Thai',system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+.hidden{display:none !important}
+
+/* Top Preview Switcher Bar */
+.mode-bar{
+  position:sticky;
+  top:0;
+  z-index:40;
+  background:#0d1914;
+  color:white;
+  padding:8px 0;
+  border-bottom:1px solid rgba(255,255,255,0.12);
+  font-size:13px;
+}
+.mode-bar-inner{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.mode-status{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:#c5d4ca;
+  font-size:12px;
+}
+.status-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--lime);
+  display:inline-block;
+}
+.mode-switch{
+  display:flex;
+  background:rgba(255,255,255,0.1);
+  padding:3px;
+  border-radius:99px;
+  gap:4px;
+}
+.mode-switch button{
+  border:0;
+  background:transparent;
+  color:#d0ddd5;
+  padding:6px 14px;
+  border-radius:99px;
+  font-size:12px;
+  font-weight:600;
+  transition:0.2s;
+}
+.mode-switch button.active{
+  background:var(--lime);
+  color:var(--deep);
+}
+
+/* Public Header */
+header.site-header{position:sticky;top:43px;z-index:20;background:rgba(244,244,237,.92);backdrop-filter:blur(14px);border-bottom:1px solid #dce2d8}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;line-height:1.25}
+.brand img{width:46px;height:46px;object-fit:cover;border-radius:50%;background:white;border:1px solid var(--line)}
+.brand small{display:block;font-size:10px;color:var(--muted);font-weight:500;letter-spacing:.04em}
+.links{display:flex;align-items:center;gap:25px;font-size:14px;font-weight:600}
+.links a{padding:8px 0;position:relative}.links a:hover{color:#427b59}
+.links a:after{content:"";height:2px;background:#427b59;position:absolute;left:0;right:100%;bottom:2px;transition:.2s}.links a:hover:after{right:0}
+.menu{display:none;border:0;background:var(--deep);color:white;border-radius:12px;padding:9px 13px}
+
+/* Hero Section */
+.hero{padding:58px 0 46px;display:grid;grid-template-columns:1fr .95fr;gap:34px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:12px;font-weight:600;background:#ffffff90}
+.dot{width:8px;height:8px;border-radius:50%;background:#63a77b}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.12;letter-spacing:-.04em;margin:20px 0 15px;font-weight:700}
+h1 span{background:var(--lime);padding:0 10px;border-radius:10px;display:inline-block;transform:rotate(-1deg)}
+.lead{font-size:16px;line-height:1.9;color:var(--muted);max-width:520px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 19px;border-radius:99px;font-size:14px;font-weight:700;border:1px solid var(--deep);transition:.2s}
+.btn.primary{background:var(--deep);color:white}.btn.primary:hover{background:#315a43;transform:translateY(-2px)}
+.btn.light{background:transparent}.btn.light:hover{background:white}
+.hero-visual{position:relative}
+.hero-visual img{width:100%;height:410px;object-fit:cover;border-radius:32px;display:block;background:#dce5dd}
+.sticker{position:absolute;right:-13px;bottom:20px;background:var(--lime);padding:14px 18px;border-radius:16px;font-size:13px;font-weight:700;transform:rotate(3deg);box-shadow:0 8px 25px #18251f20}
+
+/* Marquee */
+.marquee{background:var(--deep);color:white;padding:13px 0;overflow:hidden;white-space:nowrap;font-weight:600;letter-spacing:.04em}
+.marquee span{display:inline-block;padding-left:100%;animation:move 24s linear infinite}
+@keyframes move{to{transform:translateX(-100%)}}
+
+/* Sections */
+section{padding:76px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:25px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.12em;color:#568267;text-transform:uppercase}
+h2{font-size:clamp(28px,4vw,43px);line-height:1.2;margin:8px 0 0;letter-spacing:-.03em}
+.sub{color:var(--muted);line-height:1.8;max-width:470px;font-size:14px}
+
+/* About Cards */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:27px}
+.card.dark{background:var(--deep);color:white;border-color:var(--deep)}
+.card h3{font-size:20px;margin:0 0 10px}.card p{line-height:1.9;color:var(--muted);margin:0}.card.dark p{color:#c4d0c8}
+.big-number{font-size:48px;font-weight:700;color:var(--lime);line-height:1;margin-bottom:12px}
+.pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 12px;font-size:12px}
+
+/* Gallery & News */
+.gallery{display:grid;grid-template-columns:1.35fr .65fr;gap:16px}
+.gallery-main,.gallery-side{border-radius:var(--radius);overflow:hidden;position:relative;background:#dce5dd}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.gallery button{border:0;padding:0;width:100%;height:100%;display:block;position:relative;background:transparent}
+.gallery button:hover img{transform:scale(1.035)}
+.gallery-main{height:380px}.gallery-side{height:380px}
+.caption{position:absolute;left:16px;bottom:16px;background:#14251edb;color:white;padding:9px 14px;border-radius:99px;font-size:12px}
+
+.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;margin-top:26px}
+.news-card{background:white;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform 0.2s}
+.news-card:hover{transform:translateY(-3px)}
+.news-card img{width:100%;height:200px;object-fit:cover;cursor:pointer}
+.news-card-body{padding:22px;flex:1;display:flex;flex-direction:column}
+.news-date{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:8px}
+.news-title{font-size:18px;font-weight:700;margin:0 0 10px;color:var(--ink)}
+.news-text{font-size:14px;color:var(--muted);line-height:1.8;margin:0;white-space:pre-wrap}
+
+/* Contact Notice */
+.notice{background:var(--green);border-radius:var(--radius);padding:28px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.notice h3{font-size:23px;margin:0 0 8px}.notice p{margin:0;color:#274433;font-size:14px;line-height:1.8}
+
+/* Footer & Top Btn */
+footer{background:var(--deep);color:white;padding:34px 0}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px}.foot p{margin:4px 0 0;color:#bdc9c1;font-size:12px}
+.top{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border:0;border-radius:50%;background:var(--lime);color:var(--deep);font-weight:800;box-shadow:0 5px 18px #0002;display:none;z-index:15}.top.show{display:block}
+
+/* Lightbox Modal */
+.modal{position:fixed;inset:0;background:#07130ee8;z-index:50;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal img{max-width:min(100%,1100px);max-height:85vh;border-radius:16px}
+.close{position:absolute;top:20px;right:22px;border:0;border-radius:50%;width:42px;height:42px;background:white;font-size:22px}
+
+/* ================= ADMIN VIEW STYLES ================= */
+.admin-header{background:var(--deep);color:white;padding:22px 0}
+.admin-wrap{width:min(1000px,calc(100% - 32px));margin:auto}
+.admin-head{display:flex;justify-content:space-between;align-items:center;gap:15px}
+.admin-head h1{margin:0;font-size:24px;letter-spacing:0}
+.admin-head p{margin:4px 0 0;color:#c5d4ca;font-size:13px}
+.admin-btn{border:0;border-radius:12px;padding:10px 15px;background:var(--deep);color:white;font:600 14px inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.admin-btn.secondary{background:#e8eee8;color:var(--ink)}
+.admin-btn.lime{background:var(--lime);color:var(--deep)}
+.admin-btn.danger{background:#9f3434;color:white}
+.admin-btn.edit{background:#34694c;color:white}
+.admin-main{padding:28px 0 60px}
+.login-box{background:white;border:1px solid var(--line);border-radius:18px;padding:32px;max-width:460px;margin:24px auto;box-shadow:0 10px 30px rgba(0,0,0,0.05)}
+.login-box h2{margin-top:0;font-size:24px;margin-bottom:8px}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:16px}
+.panel h2{margin:0 0 16px;font-size:20px}
+.admin-label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}
+.admin-input,.admin-textarea{width:100%;border:1px solid #d6ded6;border-radius:10px;padding:11px 12px;font:inherit;background:#fcfdfb;color:var(--ink)}
+.admin-textarea{min-height:95px;resize:vertical}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.admin-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.admin-item{border:1px solid var(--line);border-radius:13px;padding:14px;margin-top:10px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start;background:#fcfdfb}
+.admin-item p{margin:4px 0 0;color:var(--muted);font-size:13px;white-space:pre-wrap}
+.admin-item img{width:84px;height:68px;object-fit:cover;border-radius:8px;flex-shrink:0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{border:0;border-radius:12px;padding:10px 16px;font:600 14px inherit;background:#e5e9e1;color:var(--ink)}
+.tabs button.active{background:var(--deep);color:white}
+.hint{font-size:12px;color:var(--muted);line-height:1.7}
+.info-banner{background:#eef6f0;border:1px solid #c5decb;padding:14px 16px;border-radius:14px;font-size:13px;line-height:1.6;margin-bottom:18px;color:#1e3a2b}
+
+/* Toast Notification */
+.toast{
+  position:fixed;
+  bottom:24px;
+  left:50%;
+  transform:translateX(-50%) translateY(20px);
+  background:var(--deep);
+  color:white;
+  padding:12px 22px;
+  border-radius:99px;
+  font-size:14px;
+  font-weight:600;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+  z-index:100;
+  opacity:0;
+  pointer-events:none;
+  transition:0.25s;
+}
+.toast.show{
+  opacity:1;
+  transform:translateX(-50%) translateY(0);
+}
+
+@media(max-width:760px){
+  header.site-header{top:54px}
+  .nav{height:68px}.menu{display:block}
+  .links{display:none;position:absolute;top:68px;left:0;right:0;background:var(--bg);padding:18px 22px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:8px}
+  .links.open{display:flex}.links a{padding:10px}
+  .hero{grid-template-columns:1fr;padding-top:38px;gap:28px}.hero-visual img{height:290px}.sticker{right:8px}
+  section{padding:55px 0}.section-head{display:block}.sub{margin-top:12px}
+  .about-grid{grid-template-columns:1fr}.gallery{grid-template-columns:1fr}.gallery-main{height:270px}.gallery-side{height:220px}
+  .notice{align-items:flex-start;flex-direction:column}.foot{align-items:flex-start;flex-direction:column}
+  .admin-grid{grid-template-columns:1fr}.admin-head{align-items:flex-start;flex-direction:column}
+  .admin-item{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- แถบสลับโหมดสำหรับดูเว็บไซต์หลักและทดสอบระบบ Admin -->
+<div class="mode-bar">
+  <div class="wrap mode-bar-inner">
+    <div class="mode-status">
+      <span class="status-dot" id="dbStatusDot"></span>
+      <span id="dbStatusText">โหมดฐานข้อมูลจำลองในหน่วยความจำ (พร้อมเชื่อมต่อ Supabase)</span>
+    </div>
+    <div class="mode-switch">
+      <button id="switchPublicBtn" class="active" onclick="switchView('public')">🌐 หน้าเว็บไซต์หลัก</button>
+      <button id="switchAdminBtn" onclick="switchView('admin')">⚙️ โหมด Admin (จัดการเว็บ)</button>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================
+     1. หน้าเว็บไซต์หลัก (PUBLIC WEBSITE VIEW)
+     ========================================================= -->
+<div id="publicView">
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="กลับหน้าแรก">
+        <img id="navLogoImg" alt="ตราโรงเรียน">
+        <span>ดารุลบาฮาร์อิสลามวิทยา<small>DARULBAHAR ALISLAMMEE WITTHAYA</small></span>
+      </a>
+      <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="navLinks">เมนู ☰</button>
+      <nav class="links" id="navLinks">
+        <a href="#home">หน้าแรก</a>
+        <a href="#about">เกี่ยวกับเรา</a>
+        <a href="#activities">กิจกรรมและข่าวสาร</a>
+        <a href="#contact">ติดต่อ</a>
+        <a href="javascript:void(0)" onclick="switchView('admin')" style="color:#568267;">⚙️ Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="wrap hero" id="home">
+      <div>
+        <div class="tag"><i class="dot"></i> LEARN • GROW • TOGETHER</div>
+        <h1>พื้นที่ของการ<br><span>เรียนรู้และเติบโต</span></h1>
+        <p class="lead">ยินดีต้อนรับสู่โรงเรียนดารุลบาฮาร์อิสลามวิทยา พื้นที่แห่งการเรียนรู้ มิตรภาพ และประสบการณ์ที่เติบโตไปพร้อมกัน</p>
+        <div class="actions">
+          <a class="btn primary" href="#about">รู้จักโรงเรียน <b>↗</b></a>
+          <a class="btn light" href="#activities">ดูภาพกิจกรรม ↓</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img id="heroSchoolImg" alt="ภาพกิจกรรมของโรงเรียน">
+        <div class="sticker">GOOD VIBES<br>GOOD MEMORIES ✳</div>
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee">
+      <span>DARULBAHAR ALISLAMMEE WITTHAYA ✳ LEARN TOGETHER ✳ GROW TOGETHER ✳ DARULBAHAR ALISLAMMEE WITTHAYA ✳</span>
+    </div>
+
+    <!-- 01 / ABOUT US -->
+    <section class="wrap" id="about">
+      <div class="section-head">
+        <div>
+          <div class="kicker">01 / ABOUT US</div>
+          <h2>รู้จักพวกเรา</h2>
+        </div>
+        <p class="sub">โรงเรียนดารุลบาฮาร์อิสลามวิทยา<br>Darulbahar Alislammee Witthaya School</p>
+      </div>
+      <div class="about-grid">
+        <article class="card dark">
+          <div class="big-number">01.</div>
+          <h3>เรียนรู้ในแบบของเรา</h3>
+          <p>พื้นที่สำหรับการเรียนรู้ แลกเปลี่ยนประสบการณ์ และพัฒนาศักยภาพของนักเรียน</p>
+        </article>
+        <article class="card">
+          <div class="big-number" style="color:#6b9b78">02.</div>
+          <h3>เติบโตไปด้วยกัน</h3>
+          <p>สร้างมิตรภาพ ความรับผิดชอบ และความทรงจำดี ๆ ผ่านการเรียนและกิจกรรมร่วมกัน</p>
+          <div class="pill-row">
+            <span class="pill">LEARNING</span>
+            <span class="pill">COMMUNITY</span>
+            <span class="pill">GROWTH</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02 / MOMENTS & NEWS -->
+    <section class="wrap" id="activities">
+      <div class="section-head">
+        <div>
+          <div class="kicker">02 / MOMENTS</div>
+          <h2>ภาพกิจกรรมและข่าวสาร</h2>
+        </div>
+        <p class="sub">เก็บช่วงเวลาที่มีความหมาย<br>และเรื่องราวดี ๆ ของชาวดารุลบาฮาร์</p>
+      </div>
+      <div class="gallery">
+        <div class="gallery-main">
+          <button class="photoBtn" id="galleryMainBtn" aria-label="ขยายภาพกิจกรรม">
+            <img id="galleryMainImg" alt="ภาพหมู่กิจกรรมของนักเรียน">
+            <span class="caption">SCHOOL MOMENTS ↗</span>
+          </button>
+        </div>
+        <div class="gallery-side">
+          <button class="photoBtn" id="gallerySideBtn" aria-label="ดูตราสัญลักษณ์โรงเรียน">
+            <img id="gallerySideImg" alt="ตราสัญลักษณ์โรงเรียน" style="object-fit:contain;padding:25px;background:#fff">
+            <span class="caption">OUR IDENTITY ↗</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- รายการข่าวสารและกิจกรรมที่เชื่อมกับระบบ Admin -->
+      <div id="dynamicNewsContainer" class="news-grid"></div>
+    </section>
+
+    <!-- 03 / STAY CONNECTED -->
+    <section class="wrap" id="contact">
+      <div class="notice">
+        <div>
+          <div class="kicker">03 / STAY CONNECTED</div>
+          <h3 id="contactHeading">ติดต่อโรงเรียน</h3>
+          <p id="contactDetails">กำลังโหลดข้อมูลติดต่อ...</p>
+        </div>
+        <a class="btn primary" href="#home">กลับด้านบน ↑</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <div>
+        <strong>โรงเรียนดารุลบาฮาร์อิสลามวิทยา</strong>
+        <p>Darulbahar Alislammee Witthaya School</p>
+      </div>
+      <p>© <span id="year"></span> DARULBAHAR · MADE WITH CARE</p>
+    </div>
+  </footer>
+</div>
+
+<!-- =========================================================
+     2. ระบบจัดการหลังบ้าน (ADMIN DASHBOARD VIEW)
+     ========================================================= -->
+<div id="adminView" class="hidden">
+  <div class="admin-header">
+    <div class="admin-wrap admin-head">
+      <div>
+        <h1>จัดการเว็บไซต์ ✳</h1>
+        <p>Darulbahar Alislammee Witthaya · Admin & Supabase Control</p>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <button class="admin-btn secondary" onclick="switchView('public')">← ดูหน้าเว็บไซต์</button>
+        <button id="logoutBtn" class="admin-btn danger hidden" onclick="handleLogout()">ออกจากระบบ</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-wrap admin-main">
+    <!-- Login Screen -->
+    <div id="loginSection" class="login-box">
+      <h2>🔑 เข้าสู่ระบบ Admin</h2>
+      <p class="hint" style="margin-bottom:16px;">เข้าสู่ระบบเพื่อจัดการข่าวสาร กิจกรรม รูปภาพ และข้อมูลติดต่อของโรงเรียน</p>
+      <form id="loginForm">
+        <label class="admin-label" for="loginEmail">อีเมลแอดมิน</label>
+        <input class="admin-input" id="loginEmail" type="email" required placeholder="admin@darulbahar.ac.th" value="admin@darulbahar.ac.th">
+        <label class="admin-label" for="loginPassword">รหัสผ่าน</label>
+        <input class="admin-input" id="loginPassword" type="password" required placeholder="••••••••" value="123456">
+        <div class="admin-actions" style="margin-top:20px;">
+          <button type="submit" class="admin-btn" style="width:100%;justify-content:center;">เข้าสู่ระบบ</button>
+          <button type="button" class="admin-btn lime" style="width:100%;justify-content:center;" onclick="demoLogin()">⚡ เข้าสู่ระบบทันที (โหมดทดสอบ)</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="hidden">
+      <div class="info-banner" id="adminModeNotice">
+        <strong>สถานะการทำงาน:</strong> ขณะนี้กำลังทำงานใน <b>โหมดฐานข้อมูลจำลองในหน่วยความจำ</b> การเพิ่ม แก้ไข หรือลบข้อมูลจะแสดงผลที่ <b>หน้าเว็บไซต์หลัก</b> ทันที (ไม่ใช้ localStorage) หากต้องการเชื่อมต่อ Supabase จริง สามารถกรอก URL และ Key ได้ที่แท็บ "ตั้งค่า Supabase"
+      </div>
+
+      <div class="tabs">
+        <button class="active" data-tab="newsPanel">📰 ข่าวสาร / กิจกรรม</button>
+        <button data-tab="contactPanel">📞 ข้อมูลติดต่อ</button>
+        <button data-tab="supabasePanel">🔌 ตั้งค่า Supabase</button>
+      </div>
+
+      <!-- Tab 1: ข่าวสาร / กิจกรรม -->
+      <section class="panel" id="newsPanel">
+        <h2 id="newsFormHeading">เพิ่มข่าวสารหรือกิจกรรมใหม่</h2>
+        <form id="newsForm">
+          <input type="hidden" id="editNewsId" value="">
+          <label class="admin-label" for="newsTitle">หัวข้อข่าว / กิจกรรม</label>
+          <input class="admin-input" id="newsTitle" required maxlength="90" placeholder="เช่น กิจกรรมวันวิชาการและเปิดบ้านดารุลบาฮาร์">
+
+          <div class="admin-grid">
+            <div>
+              <label class="admin-label" for="newsDate">วันที่จัดกิจกรรม</label>
+              <input class="admin-input" id="newsDate" type="date" required>
+            </div>
+            <div>
+              <label class="admin-label" for="newsImageFile">รูปภาพประกอบ (อัปโหลดลง Storage)</label>
+              <input class="admin-input" id="newsImageFile" type="file" accept="image/*">
+            </div>
+          </div>
+
+          <label class="admin-label" for="newsBody">รายละเอียด</label>
+          <textarea class="admin-textarea" id="newsBody" required maxlength="1200" placeholder="เขียนรายละเอียดข่าวสารหรือกิจกรรม..."></textarea>
+
+          <div class="admin-actions">
+            <button type="submit" id="saveNewsBtn" class="admin-btn">＋ เพิ่มรายการ</button>
+            <button type="button" id="cancelEditBtn" class="admin-btn secondary hidden" onclick="resetNewsForm()">ยกเลิกการแก้ไข</button>
+          </div>
+        </form>
+
+        <h2 style="margin-top:32px">รายการข่าวสารและกิจกรรมที่เผยแพร่ (<span id="newsCount">0</span>)</h2>
+        <div id="adminNewsItems"></div>
+      </section>
+
+      <!-- Tab 2: ข้อมูลติดต่อ -->
+      <section class="panel hidden" id="contactPanel">
+        <h2>แก้ไขข้อมูลติดต่อโรงเรียน</h2>
+        <form id="contactForm">
+          <label class="admin-label" for="contactTitle">หัวข้อส่วนติดต่อ</label>
+          <input class="admin-input" id="contactTitle" maxlength="80" placeholder="ติดต่อโรงเรียน">
+
+          <div class="admin-grid">
+            <div>
+              <label class="admin-label" for="contactPhone">เบอร์โทรศัพท์</label>
+              <input class="admin-input" id="contactPhone" maxlength="40" placeholder="ระบุเบอร์โทร">
+            </div>
+            <div>
+              <label class="admin-label" for="contactEmail">อีเมล</label>
+              <input class="admin-input" id="contactEmail" type="email" maxlength="100" placeholder="school@example.com">
+            </div>
+          </div>
+
+          <label class="admin-label" for="contactAddress">ที่อยู่โรงเรียน</label>
+          <textarea class="admin-textarea" id="contactAddress" maxlength="300" placeholder="ที่อยู่โรงเรียน"></textarea>
+
+          <label class="admin-label" for="contactFacebook">Facebook / ลิงก์เพจ</label>
+          <input class="admin-input" id="contactFacebook" maxlength="250" placeholder="https://facebook.com/...">
+
+          <div class="admin-actions">
+            <button type="submit" class="admin-btn">💾 บันทึกข้อมูลติดต่อ</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Tab 3: ตั้งค่าเชื่อมต่อ Supabase จริง -->
+      <section class="panel hidden" id="supabasePanel">
+        <h2>ตั้งค่าเชื่อมต่อฐานข้อมูล Supabase จริง</h2>
+        <p class="hint" style="margin-bottom:14px;">ระบุ <b>Supabase Project URL</b> และ <b>Anon Public Key</b> ของคุณเพื่อสลับจากการจำลองข้อมูลไปเชื่อมต่อฐานข้อมูลกลางและ Storage จริง</p>
+        <form id="supabaseConfigForm">
+          <label class="admin-label" for="sbUrl">Supabase Project URL</label>
+          <input class="admin-input" id="sbUrl" placeholder="https://your-project-id.supabase.co">
+          <label class="admin-label" for="sbKey">Supabase Anon Key</label>
+          <input class="admin-input" id="sbKey" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...">
+          <div class="admin-actions">
+            <button type="submit" class="admin-btn">เชื่อมต่อ Supabase</button>
+            <button type="button" class="admin-btn secondary" onclick="disconnectSupabase()">กลับไปใช้โหมดจำลอง</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- Back to top & Image Modal -->
+<button class="top" id="topBtn" aria-label="กลับขึ้นด้านบน">↑</button>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="ดูภาพขนาดใหญ่">
+  <button class="close" id="closeModal" aria-label="ปิด">×</button>
+  <img id="modalImg" alt="ภาพขยาย">
+</div>
+
+<!-- Toast Feedback -->
+<div id="toast" class="toast"></div>
+
+<script>
+// =========================================================
+// 1. สร้างภาพ SVG สำรองคุณภาพสูงสำหรับโลโก้และภาพกิจกรรมเริ่มต้น
+// =========================================================
+const DEFAULT_LOGO_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="100" fill="#ffffff"/>
+  <circle cx="100" cy="100" r="88" fill="none" stroke="#14251e" stroke-width="6"/>
+  <circle cx="100" cy="100" r="78" fill="none" stroke="#63a77b" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M100 42 L114 70 L145 74 L122 96 L128 127 L100 112 L72 127 L78 96 L55 74 L86 70 Z" fill="#d9f36a" stroke="#14251e" stroke-width="3"/>
+  <path d="M62 138 Q100 156 138 138" fill="none" stroke="#14251e" stroke-width="5" stroke-linecap="round"/>
+  <text x="100" y="168" font-family="sans-serif" font-size="13" font-weight="bold" fill="#14251e" text-anchor="middle">DARULBAHAR</text>
+</svg>`);
+
+const DEFAULT_HERO_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14251e"/>
+      <stop offset="100%" stop-color="#2b523e"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#bgGrad)"/>
+  <circle cx="650" cy="110" r="140" fill="#b7e4c7" opacity="0.14"/>
+  <circle cx="150" cy="430" r="180" fill="#d9f36a" opacity="0.12"/>
+  <!-- อาคารเรียนสไตล์มินิมอล -->
+  <rect x="140" y="210" width="520" height="210" rx="20" fill="#f4f4ed"/>
+  <path d="M120 215 L400 115 L680 215 Z" fill="#d9f36a"/>
+  <circle cx="400" cy="172" r="22" fill="#14251e"/>
+  <rect x="200" y="255" width="75" height="90" rx="10" fill="#b7e4c7"/>
+  <rect x="362" y="255" width="76" height="165" rx="12" fill="#14251e"/>
+  <rect x="525" y="255" width="75" height="90" rx="10" fill="#b7e4c7"/>
+  <rect x="100" y="420" width="600" height="18" rx="9" fill="#63a77b"/>
+  <text x="400" y="476" font-family="sans-serif" font-size="20" font-weight="bold" fill="#f4f4ed" text-anchor="middle" letter-spacing="2">DARULBAHAR ALISLAMMEE WITTHAYA</text>
+</svg>`);
+
+const ACTIVITY_CARD_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340">
+  <rect width="600" height="340" fill="#dce5dd"/>
+  <rect x="30" y="30" width="540" height="280" rx="20" fill="#14251e"/>
+  <circle cx="480" cy="95" r="55" fill="#d9f36a" opacity="0.85"/>
+  <path d="M90 260 L210 155 L310 235 L395 175 L510 260 Z" fill="#b7e4c7"/>
+  <text x="300" y="290" font-family="sans-serif" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">SCHOOL ACTIVITY MOMENT</text>
+</svg>`);
+
+// =========================================================
+// 2. ข้อมูลจำลองในหน่วยความจำ (In-Memory State - ไม่ใช้ localStorage)
+// =========================================================
+let supabaseClient = null;
+let isSupabaseConnected = false;
+let isAdminLoggedIn = false;
+
+const memoryStore = {
+  news: [
+    {
+      id: 'demo-1',
+      title: 'กิจกรรมปฐมนิเทศและเปิดภาคเรียนใหม่ ประจำปีการศึกษา 2569',
+      date: '2026-05-18',
+      body: 'บรรยากาศการต้อนรับนักเรียนเข้าสู่รั้วโรงเรียนดารุลบาฮาร์อิสลามวิทยา เต็มไปด้วยรอยยิ้ม มิตรภาพ และกิจกรรมสร้างความสัมพันธ์ระหว่างรุ่นพี่และรุ่นน้อง',
+      image_url: ACTIVITY_CARD_SVG
+    },
+    {
+      id: 'demo-2',
+      title: 'โครงการค่ายวิชาการและการเรียนรู้บูรณาการ',
+      date: '2026-08-12',
+      body: 'ส่งเสริมทักษะการคิดวิเคราะห์ การทำงานร่วมกันเป็นทีม และการประยุกต์ใช้ความรู้ในชีวิตประจำวันอย่างสร้างสรรค์',
+      image_url: DEFAULT_HERO_SVG
+    }
+  ],
+  contact: {
+    id: 1,
+    title: 'ติดต่อโรงเรียนดารุลบาฮาร์อิสลามวิทยา',
+    phone: '073-499-xxx',
+    email: 'contact@darulbahar.ac.th',
+    address: 'อำเภอปะนาเระ จังหวัดปัตตานี 94130',
+    facebook: 'https://facebook.com'
+  }
+};
+
+// =========================================================
+// 3. การจัดการหน้าต่างและการแสดงผล (UI & Navigation)
+// =========================================================
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+function esc(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+function switchView(view) {
+  const publicView = document.getElementById('publicView');
+  const adminView = document.getElementById('adminView');
+  const pubBtn = document.getElementById('switchPublicBtn');
+  const admBtn = document.getElementById('switchAdminBtn');
+
+  if (view === 'admin') {
+    publicView.classList.add('hidden');
+    adminView.classList.remove('hidden');
+    pubBtn.classList.remove('active');
+    admBtn.classList.add('active');
+    checkAdminAuthUI();
+  } else {
+    adminView.classList.add('hidden');
+    publicView.classList.remove('hidden');
+    admBtn.classList.remove('active');
+    pubBtn.classList.add('active');
+    renderPublicWebsite();
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// =========================================================
+// 4. การอัปเดตหน้าเว็บไซต์หลัก (Public Website Rendering)
+// =========================================================
+async function renderPublicWebsite() {
+  let newsList = memoryStore.news;
+  let contactInfo = memoryStore.contact;
+
+  // หากเชื่อมต่อ Supabase จริง ให้ดึงข้อมูลจากฐานข้อมูล
+  if (isSupabaseConnected && supabaseClient) {
+    try {
+      const { data: nData, error: nErr } = await supabaseClient
+        .from('news')
+        .select('*')
+        .order('created_at', { ascending: false });
+      if (!nErr && nData) newsList = nData;
+
+      const { data: cData, error: cErr } = await supabaseClient
+        .from('contact')
+        .select('*')
+        .limit(1)
+        .single();
+      if (!cErr && cData) contactInfo = cData;
+    } catch (e) {
+      console.error('Supabase fetch error:', e);
+    }
+  }
+
+  // แสดงรายการข่าวสารและกิจกรรม
+  const container = document.getElementById('dynamicNewsContainer');
+  if (newsList && newsList.length > 0) {
+    container.innerHTML = newsList.map(n => `
+      <article class="news-card">
+        ${n.image_url ? `<img src="${n.image_url}" alt="${esc(n.title)}" onclick="openImageModal('${n.image_url}')">` : ''}
+        <div class="news-card-body">
+          ${n.date ? `<div class="news-date">📅 ${esc(n.date)}</div>` : ''}
+          <h3 class="news-title">${esc(n.title)}</h3>
+          <p class="news-text">${esc(n.body)}</p>
+        </div>
+      </article>
+    `).join('');
+  } else {
+    container.innerHTML = '<p class="sub" style="grid-column:1/-1;">ยังไม่มีรายการข่าวสารหรือกิจกรรมในขณะนี้</p>';
+  }
+
+  // แสดงข้อมูลติดต่อ
+  document.getElementById('contactHeading').textContent = contactInfo.title || 'ติดต่อโรงเรียน';
+  let details = [];
+  if (contactInfo.phone) details.push(`📞 โทรศัพท์: <b>${esc(contactInfo.phone)}</b>`);
+  if (contactInfo.email) details.push(`✉️ อีเมล: <b>${esc(contactInfo.email)}</b>`);
+  if (contactInfo.address) details.push(`📍 ที่อยู่: ${esc(contactInfo.address)}`);
+  if (contactInfo.facebook) {
+    details.push(`🌐 Facebook: <a href="${esc(contactInfo.facebook)}" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:600;">${esc(contactInfo.facebook)}</a>`);
+  }
+  document.getElementById('contactDetails').innerHTML = details.length ? details.join('<br>') : 'ช่องทางติดต่อและข่าวประชาสัมพันธ์';
+}
+
+// =========================================================
+// 5. ระบบล็อกอินและการจัดการในโหมด Admin
+// =========================================================
+function checkAdminAuthUI() {
+  const loginSec = document.getElementById('loginSection');
+  const dashSec = document.getElementById('adminDashboard');
+  const logoutBtn = document.getElementById('logoutBtn');
+
+  if (isAdminLoggedIn) {
+    loginSec.classList.add('hidden');
+    dashSec.classList.remove('hidden');
+    logoutBtn.classList.remove('hidden');
+    loadAdminDashboardData();
+  } else {
+    loginSec.classList.remove('hidden');
+    dashSec.classList.add('hidden');
+    logoutBtn.classList.add('hidden');
+  }
+}
+
+function demoLogin() {
+  isAdminLoggedIn = true;
+  showToast('เข้าสู่ระบบโหมดทดสอบสำเร็จ!');
+  checkAdminAuthUI();
+}
+
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+
+  if (isSupabaseConnected && supabaseClient) {
+    const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+    if (error) {
+      showToast('เข้าสู่ระบบไม่สำเร็จ: ' + error.message);
+      return;
+    }
+  }
+  isAdminLoggedIn = true;
+  showToast('เข้าสู่ระบบ Admin สำเร็จ!');
+  checkAdminAuthUI();
+});
+
+async function handleLogout() {
+  if (isSupabaseConnected && supabaseClient) {
+    await supabaseClient.auth.signOut();
+  }
+  isAdminLoggedIn = false;
+  showToast('ออกจากระบบแล้ว');
+  checkAdminAuthUI();
+}
+
+// แท็บสลับเมนูใน Admin
+document.querySelectorAll('[data-tab]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('active', x === btn));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('hidden', p.id !== btn.dataset.tab));
+  });
+});
+
+// โหลดข้อมูลในหน้า Admin
+async function loadAdminDashboardData() {
+  let newsList = memoryStore.news;
+  let contactInfo = memoryStore.contact;
+
+  if (isSupabaseConnected && supabaseClient) {
+    const { data: nData } = await supabaseClient.from('news').select('*').order('created_at', { ascending: false });
+    if (nData) newsList = nData;
+
+    const { data: cData } = await supabaseClient.from('contact').select('*').limit(1).single();
+    if (cData) contactInfo = cData;
+  }
+
+  // แสดงรายการข่าวใน Admin
+  document.getElementById('newsCount').textContent = newsList.length;
+  const listBox = document.getElementById('adminNewsItems');
+  if (!newsList.length) {
+    listBox.innerHTML = '<p class="hint">ยังไม่มีรายการข่าวหรือกิจกรรม</p>';
+  } else {
+    listBox.innerHTML = newsList.map(n => `
+      <div class="admin-item">
+        ${n.image_url ? `<img src="${n.image_url}" alt="">` : ''}
+        <div style="flex:1">
+          <b>${esc(n.title)}</b>
+          <p>📅 ${esc(n.date || 'ไม่ระบุวันที่')}\n${esc(n.body)}</p>
+        </div>
+        <div style="display:flex;gap:6px;flex-shrink:0;">
+          <button type="button" class="admin-btn edit" onclick="startEditNews('${n.id}')">แก้ไข</button>
+          <button type="button" class="admin-btn danger" onclick="deleteNewsItem('${n.id}')">ลบ</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // เติมข้อมูลติดต่อลงฟอร์ม
+  document.getElementById('contactTitle').value = contactInfo.title || '';
+  document.getElementById('contactPhone').value = contactInfo.phone || '';
+  document.getElementById('contactEmail').value = contactInfo.email || '';
+  document.getElementById('contactAddress').value = contactInfo.address || '';
+  document.getElementById('contactFacebook').value = contactInfo.facebook || '';
+}
+
+// =========================================================
+// 6. เพิ่ม / แก้ไข / ลบ ข่าวสารและกิจกรรม
+// =========================================================
+function readFileAsDataURL(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+document.getElementById('newsForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const editId = document.getElementById('editNewsId').value;
+  const title = document.getElementById('newsTitle').value.trim();
+  const date = document.getElementById('newsDate').value;
+  const body = document.getElementById('newsBody').value.trim();
+  const fileInput = document.getElementById('newsImageFile');
+
+  let uploadedImageUrl = null;
+  if (fileInput.files && fileInput.files[0]) {
+    const file = fileInput.files[0];
+    if (isSupabaseConnected && supabaseClient) {
+      const fileExt = file.name.split('.').pop();
+      const filePath = `news/${Date.now()}.${fileExt}`;
+      const { error: upErr } = await supabaseClient.storage.from('school-images').upload(filePath, file);
+      if (upErr) {
+        showToast('อัปโหลดรูปไม่สำเร็จ: ' + upErr.message);
+        return;
+      }
+      const { data: pubData } = supabaseClient.storage.from('school-images').getPublicUrl(filePath);
+      uploadedImageUrl = pubData.publicUrl;
+    } else {
+      uploadedImageUrl = await readFileAsDataURL(file);
+    }
+  }
+
+  if (isSupabaseConnected && supabaseClient) {
+    if (editId) {
+      const payload = { title, date, body };
+      if (uploadedImageUrl) payload.image_url = uploadedImageUrl;
+      const { error } = await supabaseClient.from('news').update(payload).eq('id', editId);
+      if (error) { showToast('แก้ไขไม่สำเร็จ: ' + error.message); return; }
+      showToast('อัปเดตข่าวสารใน Supabase สำเร็จ!');
+    } else {
+      const { error } = await supabaseClient.from('news').insert([{
+        title, date, body, image_url: uploadedImageUrl || ACTIVITY_CARD_SVG
+      }]);
+      if (error) { showToast('เพิ่มข้อมูลไม่สำเร็จ: ' + error.message); return; }
+      showToast('เพิ่มข่าวสารลง Supabase สำเร็จ!');
+    }
+  } else {
+    // อัปเดตใน Memory Store
+    if (editId) {
+      const idx = memoryStore.news.findIndex(item => item.id === editId);
+      if (idx !== -1) {
+        memoryStore.news[idx] = {
+          ...memoryStore.news[idx],
+          title,
+          date,
+          body,
+          image_url: uploadedImageUrl || memoryStore.news[idx].image_url
+        };
+      }
+      showToast('บันทึกการแก้ไขเรียบร้อย! กด "หน้าเว็บไซต์หลัก" เพื่อดูผลลัพธ์');
+    } else {
+      memoryStore.news.unshift({
+        id: 'news-' + Date.now(),
+        title,
+        date,
+        body,
+        image_url: uploadedImageUrl || ACTIVITY_CARD_SVG
+      });
+      showToast('เพิ่มข่าวสารเรียบร้อย! กด "หน้าเว็บไซต์หลัก" เพื่อดูผลลัพธ์');
+    }
+  }
+
+  resetNewsForm();
+  loadAdminDashboardData();
+  renderPublicWebsite();
+});
+
+async function startEditNews(id) {
+  let item = memoryStore.news.find(n => n.id === id);
+  if (isSupabaseConnected && supabaseClient) {
+    const { data } = await supabaseClient.from('news').select('*').eq('id', id).single();
+    if (data) item = data;
+  }
+  if (!item) return;
+
+  document.getElementById('editNewsId').value = item.id;
+  document.getElementById('newsTitle').value = item.title;
+  document.getElementById('newsDate').value = item.date || '';
+  document.getElementById('newsBody').value = item.body;
+  document.getElementById('newsFormHeading').textContent = '✏️ แก้ไขข่าวสาร / กิจกรรม';
+  document.getElementById('saveNewsBtn').textContent = '💾 บันทึกการแก้ไข';
+  document.getElementById('cancelEditBtn').classList.remove('hidden');
+  document.getElementById('newsPanel').scrollIntoView({ behavior: 'smooth' });
+}
+
+function resetNewsForm() {
+  document.getElementById('newsForm').reset();
+  document.getElementById('editNewsId').value = '';
+  document.getElementById('newsFormHeading').textContent = 'เพิ่มข่าวสารหรือกิจกรรมใหม่';
+  document.getElementById('saveNewsBtn').textContent = '＋ เพิ่มรายการ';
+  document.getElementById('cancelEditBtn').classList.add('hidden');
+}
+
+async function deleteNewsItem(id) {
+  if (isSupabaseConnected && supabaseClient) {
+    const { error } = await supabaseClient.from('news').delete().eq('id', id);
+    if (error) { showToast('ลบไม่สำเร็จ: ' + error.message); return; }
+  } else {
+    memoryStore.news = memoryStore.news.filter(n => n.id !== id);
+  }
+  showToast('ลบรายการเรียบร้อยแล้ว');
+  loadAdminDashboardData();
+  renderPublicWebsite();
+}
+
+// =========================================================
+// 7. บันทึกข้อมูลติดต่อโรงเรียน
+// =========================================================
+document.getElementById('contactForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const updatedContact = {
+    title: document.getElementById('contactTitle').value.trim(),
+    phone: document.getElementById('contactPhone').value.trim(),
+    email: document.getElementById('contactEmail').value.trim(),
+    address: document.getElementById('contactAddress').value.trim(),
+    facebook: document.getElementById('contactFacebook').value.trim()
+  };
+
+  if (isSupabaseConnected && supabaseClient) {
+    const { error } = await supabaseClient.from('contact').upsert([{ id: 1, ...updatedContact }]);
+    if (error) { showToast('บันทึกไม่สำเร็จ: ' + error.message); return; }
+    showToast('บันทึกข้อมูลติดต่อลง Supabase สำเร็จ!');
+  } else {
+    memoryStore.contact = { id: 1, ...updatedContact };
+    showToast('บันทึกข้อมูลติดต่อแล้ว! หน้าเว็บไซต์หลักอัปเดตตามทันที');
+  }
+  renderPublicWebsite();
+});
+
+// =========================================================
+// 8. การเชื่อมต่อ Supabase จริง (เมื่อระบุ URL และ Key)
+// =========================================================
+document.getElementById('supabaseConfigForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const url = document.getElementById('sbUrl').value.trim();
+  const key = document.getElementById('sbKey').value.trim();
+  if (!url || !key) {
+    showToast('กรุณากรอก Supabase URL และ Anon Key');
+    return;
+  }
+  try {
+    supabaseClient = window.supabase.createClient(url, key);
+    const { error } = await supabaseClient.from('news').select('id').limit(1);
+    if (error) throw error;
+    isSupabaseConnected = true;
+    document.getElementById('dbStatusText').textContent = 'เชื่อมต่อ Supabase จริงสำเร็จแล้ว';
+    document.getElementById('dbStatusDot').style.background = '#4ade80';
+    showToast('เชื่อมต่อฐานข้อมูล Supabase จริงสำเร็จ!');
+    loadAdminDashboardData();
+    renderPublicWebsite();
+  } catch (err) {
+    isSupabaseConnected = false;
+    showToast('เชื่อมต่อไม่สำเร็จ: ' + (err.message || 'ตรวจสอบ URL/Key หรือตารางในฐานข้อมูล'));
+  }
+});
+
+function disconnectSupabase() {
+  supabaseClient = null;
+  isSupabaseConnected = false;
+  document.getElementById('dbStatusText').textContent = 'โหมดฐานข้อมูลจำลองในหน่วยความจำ (พร้อมเชื่อมต่อ Supabase)';
+  document.getElementById('dbStatusDot').style.background = 'var(--lime)';
+  showToast('สลับกลับมาใช้โหมดฐานข้อมูลจำลองแล้ว');
+  loadAdminDashboardData();
+  renderPublicWebsite();
+}
+
+// =========================================================
+// 9. การตั้งค่าเริ่มต้น (Initialization & Event Listeners)
+// =========================================================
+function openImageModal(src) {
+  const modal = document.getElementById('modal');
+  const modalImg = document.getElementById('modalImg');
+  modalImg.src = src;
+  modal.classList.add('open');
+}
+
+function closeModal() {
+  const modal = document.getElementById('modal');
+  const modalImg = document.getElementById('modalImg');
+  modal.classList.remove('open');
+  modalImg.src = '';
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  // กำหนดรูปภาพเริ่มต้น
+  document.getElementById('navLogoImg').src = DEFAULT_LOGO_SVG;
+  document.getElementById('heroSchoolImg').src = DEFAULT_HERO_SVG;
+  document.getElementById('galleryMainImg').src = DEFAULT_HERO_SVG;
+  document.getElementById('gallerySideImg').src = DEFAULT_LOGO_SVG;
+
+  document.getElementById('galleryMainBtn').addEventListener('click', () => openImageModal(DEFAULT_HERO_SVG));
+  document.getElementById('gallerySideBtn').addEventListener('click', () => openImageModal(DEFAULT_LOGO_SVG));
+
+  // เมนูมือถือ
+  const menuBtn = document.getElementById('menuBtn');
+  const nav = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }));
+
+  // ปุ่มกลับด้านบน
+  const topBtn = document.getElementById('topBtn');
+  window.addEventListener('scroll', () => topBtn.classList.toggle('show', window.scrollY > 400));
+  topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // Modal ปิดภาพ
+  document.getElementById('closeModal').addEventListener('click', closeModal);
+  document.getElementById('modal').addEventListener('click', e => {
+    if (e.target.id === 'modal') closeModal();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  // ปีปัจจุบัน
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // แสดงข้อมูลหน้าเว็บไซต์หลักครั้งแรก
+  renderPublicWebsite();
+});
+</script>
+</body>
+</html>
